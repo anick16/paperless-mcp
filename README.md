@@ -92,6 +92,16 @@ mcp.example.com {
 }
 ```
 
+### Claude Code / Antigravity
+
+- **Claude Code:** copy `.mcp.example.json` to `.mcp.json` in your project (Claude Code expands `${MCP_AUTH_TOKEN}` from the environment), or run:
+  ```bash
+  claude mcp add --transport http paperless https://mcp.example.com/mcp \
+    --header "Authorization: Bearer $MCP_AUTH_TOKEN"
+  ```
+- **Antigravity:** use `mcp_config.example.json` (`serverUrl` key).
+- **Caddy `tls internal`:** Node-based clients do not trust Caddy's local CA. Copy `pki/authorities/local/root.crt` from Caddy's data directory to the client machine and set `NODE_EXTRA_CA_CERTS=/path/to/root.crt` before launching the client.
+
 ### Tips for Gemma 4 12B Context & Accuracy
 - Keep `MAX_SNIPPET_CHARS=2000` and `MAX_RESULTS=5` (defaults) so tool outputs fit comfortably in local 12B context alongside conversation history.
 - If a bank or tax PDF is truncated (`"truncated": true`), the model can call `get_document_by_id` with `offset=2000`, `4000`, etc. to read subsequent pages.

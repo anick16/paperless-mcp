@@ -6,8 +6,8 @@ services:
     environment:
       # Reach Paperless over host gateway (http://host.docker.internal:8000) or internal LAN URL
       PAPERLESS_URL: ${PAPERLESS_URL:?Set PAPERLESS_URL in .env (e.g. http://host.docker.internal:8000)}
-      PAPERLESS_API_TOKEN: ${PAPERLESS_API_TOKEN:-}
-      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-}
+      PAPERLESS_API_TOKEN: ${PAPERLESS_API_TOKEN:?Set PAPERLESS_API_TOKEN in .env (read-only Paperless user token)}
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:?Set MCP_AUTH_TOKEN in .env (openssl rand -hex 32)}
       MCP_INSTRUCTIONS: ${MCP_INSTRUCTIONS:-}
       PAPERLESS_API_VERSION: ${PAPERLESS_API_VERSION:-}
       MAX_SNIPPET_CHARS: ${MAX_SNIPPET_CHARS:-2000}

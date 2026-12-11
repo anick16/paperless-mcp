@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+        "paperless": {
+            "serverUrl": "https://mcp.example.com/mcp",
+            "headers": {
+                "Authorization": "Bearer replace-with-mcp-auth-token"
+            }
+        }
+    }
+}

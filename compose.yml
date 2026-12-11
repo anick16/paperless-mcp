@@ -1,0 +1,51 @@
+services:
+  paperless-mcp:
+    build: .
+    container_name: paperless-mcp
+    restart: unless-stopped
+    environment:
+      # Reach Paperless over host gateway (http://host.docker.internal:8000) or internal LAN URL
+      PAPERLESS_URL: ${PAPERLESS_URL:?Set PAPERLESS_URL in .env (e.g. http://host.docker.internal:8000)}
+      PAPERLESS_API_TOKEN: ${PAPERLESS_API_TOKEN:-}
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-}
+      MCP_INSTRUCTIONS: ${MCP_INSTRUCTIONS:-}
+      PAPERLESS_API_VERSION: ${PAPERLESS_API_VERSION:-}
+      MAX_SNIPPET_CHARS: ${MAX_SNIPPET_CHARS:-2000}
+      MAX_RESULTS: ${MAX_RESULTS:-5}
+      HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-15}
+      # Optional production alternative: mount secrets as files and comment out env tokens above
+      # PAPERLESS_API_TOKEN_FILE: /run/secrets/paperless_api_token
+      # MCP_AUTH_TOKEN_FILE: /run/secrets/mcp_auth_token
+    # secrets:
+    #   - paperless_api_token
+    #   - mcp_auth_token
+    ports:
+      - "${MCP_BIND_HOST:-127.0.0.1}:${MCP_HOST_PORT:-8015}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - default
+      - openwebui_net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; resp = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); assert resp.status == 200",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  openwebui_net:
+    external: true
+    name: ${OPENWEBUI_DOCKER_NETWORK:-open-webui_default}
+
+# secrets:
+#   paperless_api_token:
+#     file: ./secrets/paperless_api_token.txt
+#   mcp_auth_token:
+#     file: ./secrets/mcp_auth_token.txt
